@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
-
+import dotenv from "dotenv";
 import { register, login } from "./controllers/authController.js";
 import { updateProfile, getApprovedWorkers } from "./controllers/userController.js";
 import { 
@@ -22,12 +22,15 @@ import {
 import { authMiddleware } from "./middleware/authMiddleware.js";
 
 const app = express();
+dotenv.config()
 
+console.log(process.env.ATLAS_URL,'>>>>>>>>>>');
 
 mongoose
-  .connect("mongodb://127.0.0.1:27017/catering")
+  .connect(process.env.ATLAS_URL)
   .then(() => console.log("MongoDB Connected ✅"))
   .catch((err) => console.log("DB Error ❌:", err));
+
 
 
 app.use(cors());
@@ -59,5 +62,5 @@ app.delete("/api/admin/users/:id", deleteUser);
 
 
 app.listen(5000, () => {
-  console.log("Server running on http://localhost:5000");
+  console.log(process.env.PORT);
 });
